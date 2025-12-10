@@ -1,0 +1,18 @@
+{% extends "todo/base.html" %}
+
+{% block content %}
+<h2>{{ task.title }}</h2>
+
+<p><strong>Description:</strong> {{ task.description }}</p>
+<p><strong>Status:</strong> 
+    {% if task.completed %}
+        Completed
+    {% else %}
+        Pending
+    {% endif %}
+</p>
+
+<a href="{% url 'update_task' task.id %}">Edit</a> |
+<a href="{% url 'delete_task' task.id %}">Delete</a> |
+<a href="{% url 'task_list' %}">Back</a>
+{% endblock %}
